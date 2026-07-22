@@ -1,0 +1,29 @@
+{
+  "name": "factory-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:shared": "pnpm --filter @factory-copilot/shared build",
+    "build": "pnpm --filter @factory-copilot/api build && pnpm --filter @factory-copilot/web build",
+    "dev:api": "pnpm --filter @factory-copilot/api start:dev",
+    "dev:web": "pnpm --filter @factory-copilot/web dev",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm build:shared && pnpm -r --if-present typecheck",
+    "test": "pnpm --filter @factory-copilot/api test"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma",
+      "@tailwindcss/oxide",
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
+  }
+}
