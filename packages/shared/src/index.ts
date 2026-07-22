@@ -15,3 +15,16 @@ export interface HealthStatus {
   /** Momento da verificação, em ISO-8601. */
   timestamp: string;
 }
+
+/** Usuário autenticado (apenas dados não sensíveis). */
+export interface AuthUser {
+  id: string;
+  email: string;
+}
+
+/** Resposta do endpoint `POST /auth/login`. */
+export interface LoginResponse {
+  /** JWT a ser enviado no header `Authorization: Bearer <token>`. */
+  accessToken: string;
+  user: AuthUser;
+}

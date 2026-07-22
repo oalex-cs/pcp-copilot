@@ -1,8 +1,8 @@
 // Schema do Prisma — Factory Copilot (backend).
 //
-// Entrega E01 (walking skeleton): apenas o gerador e a fonte de dados.
+// E02 introduz o primeiro modelo de dados: User (autenticação básica).
 // Os modelos de negócio (OrdemProducao, Cliente, Produto, etc.) serão
-// introduzidos na entrega E03, conforme docs/ENTREGAS.md.
+// introduzidos a partir da entrega E03, conforme docs/ENTREGAS.md.
 
 generator client {
   provider = "prisma-client-js"
@@ -11,4 +11,12 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+/// Usuário do sistema. No MVP há um único perfil (sem papéis/permissões).
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
 }
