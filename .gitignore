@@ -21,3 +21,33 @@ coverage/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# AGENTS.md
+docs/AGENTS.md
+
+# ARCHITECTURE.md
+docs/ARCHITECTURE.md
+
+# BUSINESS_RULES.md
+docs/BUSINESS_RULES.md
+
+# DECISIONS.md
+docs/DECISIONS.md
+
+# DEPLOY.md
+docs/DEPLOY.md
+
+# ENTREGAS.md
+docs/ENTREGAS.md
+
+# MVP.md
+docs/MVP.md
+
+# PRD.md
+docs/PRD.md
+
+# PRODUCT.md
+docs/PRODUCT.md
+
+# devlog
+docs/devlog

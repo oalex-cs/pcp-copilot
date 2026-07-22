@@ -60,11 +60,15 @@ pnpm build       # build de shared + api + web
 
 ## Deploy
 
-Passo a passo completo em **[docs/DEPLOY.md](docs/DEPLOY.md)**. Resumo:
+Publicação a partir do GitHub. Ordem: backend primeiro, depois frontend, e por fim
+ajustar o CORS.
 
 - **Neon**: banco PostgreSQL, fornece a `DATABASE_URL`.
-- **Railway**: backend (`apps/api`); build `pnpm --filter @factory-copilot/api build`,
+- **Render**: backend (`apps/api`); *root directory* na raiz do repositório,
+  build `pnpm install --frozen-lockfile && pnpm --filter @factory-copilot/api build`,
   start `pnpm --filter @factory-copilot/api start:prod`; variáveis `DATABASE_URL` e
-  `WEB_ORIGIN` (o `PORT` é injetado pelo Railway).
+  `WEB_ORIGIN` (o `PORT` é injetado pelo Render).
 - **Vercel**: frontend (`apps/web`); *root directory* `apps/web`, build command
-  `pnpm run build`, variável `NEXT_PUBLIC_API_URL` apontando para a URL do Railway.
+  `pnpm run build`, variável `NEXT_PUBLIC_API_URL` apontando para a URL do Render.
+
+Depois, defina `WEB_ORIGIN` no Render com a URL da Vercel e reinicie a API.
